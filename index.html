@@ -1,122 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Digital Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <!-- Navbar -->
-    <header>
-      <nav class="navbar">
-        <h1 class="logo">My Digital Portfolio</h1>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button id="menuToggle" class="menu-btn">☰</button>
-        <button id="darkModeToggle" class="dark-btn">🌙</button>
-      </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6c63ff">
+  <title>Taskly — To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow" id="todayLabel">TODAY</p>
+        <h1>My Tasks</h1>
+      </div>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
     </header>
 
-    <!-- Hero -->
-    <section id="home" class="hero">
-      <div class="hero-container">
-        <h2>Hello, I'm <span>Jaya sri bala</span></h2>
-        <p>Aspiring Web Developer | Creative Thinker | Tech Enthusiast</p>
-        <a href="#skills" class="btn">Explore Skills</a>
+    <section class="progress-card" aria-label="Task progress">
+      <div class="progress-copy">
+        <span id="progressText">0 of 0 completed</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="about">
-      <div class="about-content">
-        <img src="jayasri.jpg" alt="Profile" class="about-pic" />
-        <div class="about-text">
-          <h2>About Me</h2>
-          <p>
-            I'm a second-year Computer Application student passionate about web
-            development and tech. I love building responsive, interactive web
-            apps that make a difference.
-          </p>
-          <p>
-            <strong>Education:</strong> Bachelor of computer application,
-            M.M.E.S Womens arts and science College (2024-2027)
-          </p>
-        </div>
+    <form class="task-form" id="taskForm" autocomplete="off">
+      <div class="task-input-wrap">
+        <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="120" required aria-label="Task description">
       </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="skills">
-      <h2>My Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-            alt="HTML"
-          />
-          <span>HTML</span>
-        </div>
-        <div class="skill-card">
-          <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-            alt="CSS"
-          />
-          <span>CSS</span>
-        </div>
-        <div class="skill-card">
-          <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-            alt="JavaScript"
-          />
-          <span>JavaScript</span>
-        </div>
-        <div class="skill-card">
-          <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-            alt="React"
-          />
-          <span>React.js</span>
-        </div>
-        <div class="skill-card">
-          <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-            alt="Python"
-          />
-          <span>Python</span>
-        </div>
-        <div class="skill-card">
-          <img src="c++.jpg" alt="c++" />
-          <span>c++</span>
-        </div>
-        <div class="skill-card">
-          <img src="c.jpg" alt="c" />
-          <span>c</span>
-        </div>
+      <div class="form-options">
+        <label class="field">
+          <span>Due date</span>
+          <input id="dueDateInput" type="date" aria-label="Due date">
+        </label>
+        <label class="field">
+          <span>Priority</span>
+          <select id="priorityInput" aria-label="Priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
       </div>
-    </section>
+    </form>
 
-    <!-- Contact -->
-    <section id="contact" class="contact">
-      <h2>Contact Me</h2>
-      <form id="contactForm">
-        <input type="text" id="name" placeholder="Your Name" required />
-        <input type="email" id="email" placeholder="Your Email" required />
-        <textarea id="message" placeholder="Your Message" required></textarea>
-        <button type="submit">Send</button>
-        <p id="formStatus"></p>
-      </form>
-    </section>
+    <nav class="filters" aria-label="Filter tasks">
+      <button class="filter-button active" type="button" data-filter="all">All <span id="allCount">0</span></button>
+      <button class="filter-button" type="button" data-filter="pending">Pending <span id="pendingCount">0</span></button>
+      <button class="filter-button" type="button" data-filter="completed">Completed <span id="completedCount">0</span></button>
+    </nav>
 
-    <!-- Footer -->
-    <footer>
-      <p>© 2025 My Portfolio. All rights reserved.</p>
-    </footer>
+    <section class="task-list" id="taskList" aria-live="polite"></section>
+  </main>
 
-    <script src="script.js"></script>
-  </body>
+  <dialog class="edit-dialog" id="editDialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-header">
+        <h2>Edit task</h2>
+        <button class="icon-button small" id="closeDialog" type="button" aria-label="Close">×</button>
+      </div>
+      <label class="field dialog-field">
+        <span>Task</span>
+        <input id="editText" type="text" maxlength="120" required>
+      </label>
+      <div class="dialog-grid">
+        <label class="field">
+          <span>Due date</span>
+          <input id="editDate" type="date">
+        </label>
+        <label class="field">
+          <span>Priority</span>
+          <select id="editPriority">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancelEdit" type="button">Cancel</button>
+        <button class="add-button" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
 </html>
